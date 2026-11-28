@@ -142,7 +142,7 @@ async function startServer() {
                 const query = String(req.query.q || '').trim().toLowerCase();
 
                 const rows = await lessons
-                    .find({}, { projection: { _id: 0 } })
+                    .find({ retired: { $ne: true } }, { projection: { _id: 0 } })
                     .sort({ id: 1 })
                     .toArray();
 
@@ -223,7 +223,7 @@ async function startServer() {
 
                 const updates = validateLessonUpdates(req.body);
                 const result = await lessons.updateOne(
-                    { id },
+                    { id, retired: { $ne: true } },
                     { $set: updates }
                 );
 
@@ -264,7 +264,7 @@ async function startServer() {
 
                 const uniqueIds = [...new Set(lessonIds)];
                 const found = await lessons.countDocuments({
-                    id: { $in: uniqueIds }
+                    id: { $in: uniqueIds }, retired: { $ne: true }
                 });
 
                 if (found !== uniqueIds.length) {
@@ -363,7 +363,7 @@ async function startServer() {
 
                             // To book 2 and leave 3, the database must still have 5.
                             const result = await lessons.updateOne(
-                                { id, spaces: remaining + quantity },
+                                { id, retired: { $ne: true }, spaces: remaining + quantity },
                                 { $set: { spaces: remaining } },
                                 { session }
                             );

@@ -27,7 +27,7 @@
                                                     }
                                                 ],
                                      "body":  {
-                                                  "raw":  "{\"name\":\"PostmanTest\",\"phone\":\"12345678\",\"lessonIds\":[1010]}",
+                                                  "raw":  "{\"name\":\"PostmanTest\",\"phone\":\"12345678\",\"lessonIds\":[1015]}",
                                                   "options":  {
                                                                   "raw":  {
                                                                               "language":  "json"
@@ -41,7 +41,7 @@
                      "name":  "Update lesson",
                      "request":  {
                                      "method":  "PUT",
-                                     "url":  "https://m01003462-after-school.onrender.com/lessons/1010",
+                                     "url":  "https://m01003462-after-school.onrender.com/lessons/1015",
                                      "header":  [
                                                     {
                                                         "key":  "Content-Type",
@@ -49,7 +49,7 @@
                                                     }
                                                 ],
                                      "body":  {
-                                                  "raw":  "{\"price\":350}",
+                                                  "raw":  "{\"price\":450}",
                                                   "options":  {
                                                                   "raw":  {
                                                                               "language":  "json"
@@ -85,8 +85,8 @@
                      "name":  "Search lessons by location",
                      "request":  {
                                      "method":  "GET",
-                                     "url":  "https://m01003462-after-school.onrender.com/lessons?q=moka",
-                                     "description":  "Search by location. For Moka, expect only Art (lesson 1006)."
+                                     "url":  "https://m01003462-after-school.onrender.com/lessons?q=Tamarin",
+                                     "description":  "Tamarin returns Sociology (lesson 1015)."
                                  }
                  },
                  {
